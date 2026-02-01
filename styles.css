@@ -1,0 +1,643 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,500;0,600;0,700;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&display=swap');
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0; 
+}
+
+body {
+    background-color: hsl(243, 96%, 9%);
+    color: hsl(0, 0%, 100%);
+    font-family: 'DM Sans', sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+    position: relative;
+}
+
+/* Logo section styling */
+.logo {
+    display: flex;                    /* Makes logo items sit in a row */
+    align-items: center;              /* Centers items vertically */
+    gap: 12px;                        /* Space between logo icon and text */
+    background-color: transparent;    /* No background color */
+}
+
+/* Units dropdown button styling */
+.units-btn {
+    display: flex;                    /* Makes items sit in a row */
+    align-items: center;              /* Centers items vertically */
+    gap: 8px;                         /* Space between icon, text, and arrow */
+    cursor: pointer;                  /* Shows hand cursor on hover */
+    background-color: hsl(243, 23%, 30%);  /* Dark purple-gray background */
+    border-radius: 20px;              /* Rounded corners (pill shape) */
+    padding: 12px 16px;               /* Space inside the button (top/bottom, left/right) */
+    font-family: 'DM Sans', sans-serif;  /* Lighter font for button text */
+    font-weight: 500;                 /* Medium weight (not too bold) */
+    font-size: 18px;                  /* Text size */
+    color: hsl(0, 0%, 100%);         /* White text color */
+    transition: background-color 0.3s;  /* Smooth color change on hover */
+    border: none;
+}
+
+.units-btn img {
+    width: 20px;                      /* Icon size width */
+    height: 20px;                     /* Icon size height */
+}
+
+.units-btn:hover {
+    background-color: hsl(243, 15%, 30%);  /* Highlight on hover */
+}
+
+.unit-selection{
+    display: none;
+    background-color: hsl(243, 23%, 24%);
+    position: absolute;
+    right: 10%;
+    top: 73px;
+    padding: 10px 8px;
+    border-radius: 10px;
+    z-index: 10;
+    width: 200px;
+}
+
+.unit-selection.show{
+    display: block;
+}
+
+.unit-selection ul{
+    list-style: none;
+}
+
+.unit-selection li{
+    cursor: pointer;
+    padding: 4px 6px;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 5px;
+}
+
+
+.unit-selection button{
+    background-color: transparent;
+    border: none;
+    color: hsl(0, 0%, 100%);
+    font-size: 16px;
+}
+
+.unit-selection li:nth-child(4),  /* Wind Speed */
+.unit-selection li:nth-child(7) { /* Precipitation */
+    border-top: 1px solid hsl(243, 23%, 30%);
+    padding-top: 16px;
+    margin-top: 8px;
+}
+
+.selected {
+  background-color: hsl(243, 23%, 30%);
+}
+
+/* Hide checkmarks by default */
+.unit-selection li img {
+  display: none;
+}
+
+/* Show checkmark only when the parent 'li' has the 'selected' class */
+.unit-selection li.selected img {
+  display: block;
+}
+
+.error-message {
+    color: hsl(0, 0%, 100%);
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-top: 16px;
+    text-align: center;
+    font-weight: 600;
+}
+/* Main content area */
+main {
+    display: flex;                    /* Enables flexbox layout */
+    flex-direction: column;           /* Stacks items vertically */
+    align-items: center;              /* Centers items horizontally */
+    justify-content: center;          /* Centers items vertically */
+    padding: 80px 20px;               /* Space around the content (top/bottom, left/right) */
+}
+
+/* Large heading text */
+.main-heading {
+    font-family: 'Bricolage Grotesque', sans-serif;  /* Bold display font */
+    font-weight: 700;                 /* Makes text bold */
+    font-size: 48px;                  /* Large text size */
+    text-align: center;               /* Centers the text */
+    margin-bottom: 40px;              /* Space below the heading */
+    max-width: 800px;                 /* Limits width for better readability */
+}
+
+/* Search bar container */
+.search-container {
+    display: flex;                    /* Makes search input and button sit in a row */
+    align-items: center;              /* Centers items vertically */
+    gap: 16px;                        /* Space between input field and button */
+    width: 100%;                      /* Takes full width */
+    max-width: 600px;                 /* Limits maximum width */
+}
+
+/* Search input field wrapper */
+.search-input-wrapper {
+    flex: 1;                          /* Takes all available space */
+    position: relative;               /* For positioning dropdown */
+    display: flex;                    /* Makes icon and input sit in a row */
+    align-items: center;              /* Centers items vertically */
+    gap: 12px;                        /* Space between icon and input */
+    background-color: hsl(243, 23%, 24%);  /* Dark purple background */
+    border-radius: 12px;              /* Rounded corners */
+    padding: 14px 20px;               /* Space inside the input wrapper */
+}
+
+.search-results {
+    position: absolute;           /* Takes it out of the flex flow */
+    top: calc(100% + 8px);       /* Positions below the wrapper with gap */
+    left: 0;                      /* Aligns with left edge */
+    width: 100%;                  /* Matches wrapper width */
+    background-color: hsl(243, 23%, 24%);
+    border-radius: 12px;          /* Rounded corners */
+    z-index: 10;                  /* Appears above other content */
+    max-height: 300px;
+    overflow-y: scroll  ;
+}
+
+.search-results ul {
+    list-style: none;             /* Removes bullet points */
+    padding: 8px 0;               /* Vertical padding for the list */
+    margin: 0;
+}
+
+.search-results li {
+    padding: 12px 20px;           /* Space around each item */
+    cursor: pointer;              /* Shows it's clickable */
+}
+
+.search-results li:hover {
+    background-color: hsl(243, 23%, 30%);  /* Highlight on hover */
+}
+
+/* Search icon */
+.search-icon {
+    width: 20px;                      /* Icon width */
+    height: 20px;                     /* Icon height */
+    opacity: 0.5;                     /* Makes icon semi-transparent */
+}
+
+/* Search input field */
+.search-input {
+    flex: 1;                          /* Takes all available space */
+    background-color: transparent;    /* No background (inherits from wrapper) */
+    border: none;                     /* Removes default border */
+    outline: none;                    /* Removes focus outline */
+    font-family: 'DM Sans', sans-serif;  /* Matches body font */
+    font-size: 16px;                  /* Text size */
+    color: hsl(0, 0%, 100%);         /* White text color */
+}
+
+/* Placeholder text styling */
+.search-input::placeholder {
+    color: hsl(240, 6%, 70%);        /* Light gray color for placeholder */
+}
+
+/* Search button */
+.search-button {
+    background-color: hsl(233, 67%, 56%);  /* Blue background */
+    color: hsl(0, 0%, 100%);         /* White text */
+    border: none;                     /* No border */
+    border-radius: 12px;              /* Rounded corners */
+    padding: 14px 32px;               /* Space inside button (top/bottom, left/right) */
+    font-family: 'DM Sans', sans-serif;  /* Matches body font */
+    font-size: 16px;                  /* Text size */
+    font-weight: 600;                 /* Semi-bold text */
+    cursor: pointer;                  /* Shows hand cursor on hover */
+    transition: background-color 0.3s;  /* Smooth color change on hover */
+}
+
+/* Button hover effect */
+.search-button:hover {
+    background-color: hsl(233, 67%, 64%);  /* Lighter blue on hover */
+}
+
+.content-container {
+    display: flex;
+    width: 80%;
+    margin-top: 40px;
+    margin-left: 10%;
+    margin-right: 10%;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.left {
+    width: 65%;
+    display:flex;
+    flex-direction: column;
+    gap: 10px;
+    /* margin-right: 20px; */
+}
+
+.main-weather{
+    display: flex;
+    justify-content: space-between;
+    border-radius: 20px;
+    width: 100%;
+    flex: 1 1 400px;
+    min-width: 400px;
+    max-width: 800px;
+    min-height: 170px;
+    height: auto;
+    max-height: 250px;
+}
+
+
+.city-date{
+    display :flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+    font-size: 16px;
+    padding-left: 20px;
+    gap:10px;
+}
+
+.weather-info{
+    display :flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 60px;
+    gap: 20px;
+    padding-right: 20px;
+}
+
+.date {
+    color:hsl(250, 6%, 84%);
+}
+
+.weather-icon{
+    width: 90px;
+    height: 90px;
+}
+
+.stats-weather{
+    gap:10px;
+    display: flex;
+    flex: 25%;
+    border-radius: 20px;
+    flex-wrap:wrap;
+} 
+
+.daily-forecast{
+    /* background-color: hsl(240, 6%, 70%); */
+    /*  background-image: url(/assets/images/bg-today-large.svg); */
+    width: 100%;
+    flex: 30%;
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+ .stat-card{
+    background-color: hsl(243, 23%, 24%);
+    border-radius: 10px;
+    flex: 1 1 160px;
+    min-width: 160px;
+    max-width: 180px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: space-evenly;
+    font-size: 16px;
+    padding: 15px;
+    color:hsl(250, 6%, 84%);
+}
+
+.day{
+    background-color: hsl(243, 23%, 24%);
+    border-radius: 10px;
+    flex: 1 1 90px; 
+    min-width: 90px;
+    max-width: 100px;
+} 
+
+.day-img{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 16px;
+    padding-top: 10px;
+    color:hsl(250, 6%, 84%);
+}
+
+.low-high{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    padding: 10px;
+    color:hsl(250, 6%, 84%);
+}
+
+.right{
+    background-color: hsl(243, 23%, 24%);
+    width: 33%;
+    min-height: 600px;
+    border-radius: 20px;
+    max-height: 600px;
+    flex: 1 1 300px;
+    min-width: 300px;
+    max-width: 350px;
+}
+
+.right-heading{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    font-size: 16px;
+    font-weight: 600;
+    position: relative;
+}
+
+.day-selection{
+    display: flex;                    /* Makes items sit in a row */
+    align-items: center;              /* Centers items vertically */
+    gap: 8px;                         /* Space between icon, text, and arrow */
+    cursor: pointer;                  /* Shows hand cursor on hover */
+    background-color: hsl(243, 23%, 30%);  /* Dark purple-gray background */
+    border-radius: 15px;              /* Rounded corners (pill shape) */
+    padding: 12px 16px;               /* Space inside the button (top/bottom, left/right) */
+    font-family: 'DM Sans', sans-serif;  /* Lighter font for button text */
+    font-weight: 500;                 /* Medium weight (not too bold) */
+    font-size: 18px;                  /* Text size */
+    color: hsl(0, 0%, 100%);
+    transition: background-color 0.3s; 
+    border: none;
+}
+
+.day-selection:hover {
+    background-color: hsl(242, 20%, 32%);  /* Highlight on hover */
+}
+
+.dropdown-menu{
+    display: none;
+    align-items: center;
+    position: absolute;
+    background-color: hsl(243, 23%, 30%);
+    border-radius: 10px;
+    margin-top: 5px;
+    padding: 10px 0;
+    width: 170px;
+    z-index: 10;
+    top: 66px;       /* Positions below the wrapper with gap */
+    right: 10px;     /* Aligns with right edge */
+    background-color: hsl(243, 23%, 24%);
+    border: 1px solid hsl(243, 23%, 40%);
+}
+
+.dropdown-menu ul{
+    list-style: none;
+    width: 100%;
+}
+
+.dropdown-menu li{
+    display: flex;
+    padding: 10px 20px;
+    cursor: pointer;
+    width: 100%;
+    align-items: center;
+}
+
+.dropdown-menu li:hover{
+    background-color: hsl(242, 20%, 32%);
+    border-radius: 10px;
+    margin-left: 3px;
+    margin-right: 3px;
+    width : calc(100% - 6px);
+}
+
+.hour-card{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+    color:hsl(250, 6%, 84%);
+    background-color: hsl(243, 23%, 30%);
+    border-radius: 10px;
+    margin-left: 10px;
+    margin-right: 10px;
+    height: 12.5%;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.time-indicator{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.w-icon{
+    width: 60px;
+    height: 60px;
+}
+
+.hourly-forecast{
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 20px;
+    gap: 10px;
+    max-height: 500px;
+    overflow-y: scroll;
+}
+
+.loader-container {
+  display: none; /* Hidden by default */
+  align-items: center;
+  justify-content: center;
+  background-color: hsl(243, 23%, 30%);
+  border-radius: 20px;
+  width: 100%;
+  flex: 45%;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  background-color: #fff;
+  border-radius: 50%;
+  display: inline-block;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.dot:nth-child(1) { animation-delay: -0.32s; }
+.dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1.0); }
+}
+
+@media (max-width: 768px) {
+  header {
+    padding: 5px 5px;
+    gap:50px;
+    margin-bottom: 0px;
+   }
+
+   header .logo img{
+    width:100px;
+    height:60px;
+    margin-left:10px;
+   }
+
+  .units-btn{
+    width:90px;
+    height:30px;
+    font-size:14px;
+    border-radius: 10px;
+    padding: 0px;
+    display: flex;
+    justify-content: center;
+    margin-right:10px;
+   }
+
+   .units-btn img{
+    width:12px;
+    height:12px;
+   }
+
+   .unit-selection {
+     right: 10px;
+     top: 55px;
+   }
+
+  main {
+    padding: 5px 10px;
+  }
+
+  .main-heading {
+    font-size: 32px;
+    margin-bottom: 24px;
+  }
+
+  .search-container {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .search-input-wrapper {
+    width: 100%;
+  }
+
+  .search-button {
+    width: 100%;
+  }
+
+  .content-container {
+    width: 100%;
+    margin-top: 10px;
+    flex-direction: column;
+  }
+
+  .main-weather {
+    display: flex;
+    flex-direction: column; /* Stacks City/Date on top of Icon/Temp */
+    align-items: center;    /* Centers everything horizontally */
+    justify-content: center; /* Centers everything vertically */
+    text-align: center;
+    border-radius: 20px;
+    width: 100%;
+    min-height: 250px;      /* Increased height for the vertical look */
+    padding: 30px;
+    background-position: center;
+}
+
+/* Align the city and date text */
+.city-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;    /* Ensures text is centered */
+    padding-left: 0;        /* Remove the old side padding */
+    margin-bottom: 20px;    /* Space between text and weather icon */
+}
+
+.city-name{
+    font-size: 20px;        /* Slightly larger font for city name */
+    font-weight: 700;
+    font-style: italic;
+}
+.date {
+    font-size: 15px;        /* Slightly larger font for date */
+}
+/* Center the weather icon and temperature */
+.weather-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;              /* Tighter spacing between icon and degrees */
+    padding-right: 10px;       /* Remove the old side padding */
+}
+.weather-icon {
+    width: 90px;            /* Slightly smaller icon */
+    height: 90px;
+}
+.temperature {
+    font-size: 60px;        /* Larger font for that hero effect */
+    font-weight: 700;
+    line-height: 1;
+    font-style: italic;
+}
+
+  .left,
+  .right {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .main-weather {
+    min-width: unset;
+    max-width: 100%;
+    min-height: 160px;
+    padding: 16px;
+    flex-direction: column;
+    background-image: url('/assets/images/bg-today-small.svg');
+  }
+
+  .loader-container {
+    min-height: 250px;
+    }
+
+  .stat-card {
+    flex: 1 1 140px;
+    min-width: 120px;
+    max-width: 50%;
+    min-height: 130px;
+  }
+
+  .daily-forecast {
+    flex-wrap: wrap;
+    padding-bottom: 8px;
+  }
+
+  .day {
+    flex: 0 0 90px;
+  }
+
+  .hour-card {
+    height: auto;
+  }
+
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <title>Weather App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="/assets/images/logo.svg" alt="Weather App Logo">
+    </div>
+    <button class="units-btn">
+      <img src="/assets/images/icon-units.svg" alt="Units Icon">
+      Units
+      <img src="/assets/images/icon-dropdown.svg" alt="Arrow Icon">
+    </button>
+    <div class="unit-selection">
+      <ul>
+        <li style="color:hsl(240, 6%, 70%)">Temperature</li>
+        <li data-type="temperature" data-value="celsius">Celsius (°C)<img src="/assets/images/icon-checkmark.svg" alt="tick-mark"></li>
+        <li data-type="temperature" data-value="fahrenheit">Fahrenheit (°F)<img src="/assets/images/icon-checkmark.svg" alt="tick-mark"></li>
+        <li style="color:hsl(240, 6%, 70%)">Wind Speed</li>
+        <li data-type="wind" data-value="kmh">km/h<img src="/assets/images/icon-checkmark.svg" alt="tick-mark"></li>
+        <li data-type="wind" data-value="mph">mph<img src="/assets/images/icon-checkmark.svg" alt="tick-mark"></li>
+        <li style="color:hsl(240, 6%, 70%)">Precipitation</li>
+        <li data-type="precipitation" data-value="mm">Millimeters (mm)<img src="/assets/images/icon-checkmark.svg" alt="tick-mark"></li>
+        <li data-type="precipitation" data-value="in">Inches (in)<img src="/assets/images/icon-checkmark.svg" alt="tick-mark"></li>
+      </ul>
+    </div>
+  </header>
+  
+  <main>
+    <h1 class="main-heading">How's the sky looking today?</h1>
+    <div class="search-container">
+      <div class="search-input-wrapper">
+        <img src="/assets/images/icon-search.svg" alt="Search Icon" class="search-icon">
+        <input type="text" placeholder="Search for a place..." class="search-input" autocomplete="off">
+        <div class="search-results">
+          <!-- Search results will be populated here dynamically -->
+        </div>
+      </div>
+      <button class="search-button" onclick="callWeatherAPI()">Search</button>
+    </div>
+    <div id="city-error" class="error-message" style="display: none;">
+      <p>City not found. Please check the spelling and try again.</p>
+    </div>
+    <div id="api-error" class="error-message" style="display: none;">
+      <p>Unable to retrieve weather data. Please try again !</p>
+    </div>
+    <div class="content-container">
+      <div class="left">
+        <div class="main-weather" style="background-image: url('assets/images/bg-today-large.svg');">
+          <div class="city-date">
+            <h2 class="city-name"></h2>
+            <p class="date"></p>
+          </div>
+          <div class="weather-info">
+            <img alt="weather-icon" class="weather-icon">
+            <div class="temperature"></div>
+          </div>
+        </div>
+        <div id="main-loader" class="loader-container">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+        <div class="stats-weather">
+          <div class="stat-card humidity"><p>Feels Like</p><p style="font-size: 30px;" id="feels-like"></p></div>
+          <div class="stat-card wind-speed"><p>Humidity</p><p style="font-size: 30px;" id="humidity"></p></div>
+          <div class="stat-card visibility"><p>Wind</p><p style="font-size: 30px;" id="wind-speed"></p></div>
+          <div class="stat-card air-pressure"><p>Precipitation</p><p style="font-size: 30px;" id="precipitation"></p></div>
+        </div>
+        <div class="forecast-heading">
+          <h3>Daily Forecast</h3>
+        </div>
+        <div class="daily-forecast">
+          
+        </div>
+      </div>
+      <div class="right">
+        <div class="right-heading">
+          <h3>Hourly Forecast</h3>
+          <button class="day-selection" onclick="toggleDropdown()">
+            Monday
+            <img src="assets/images/icon-dropdown.svg" alt="dropdownicon">
+          </button>
+          <div class="dropdown-menu">
+            <ul>
+              <li onClick="selectDay(this)">Monday</li>
+              <li onClick="selectDay(this)">Tuesday</li>
+              <li onClick="selectDay(this)">Wednesday</li>
+              <li onClick="selectDay(this)">Thursday</li>
+              <li onClick="selectDay(this)">Friday</li>
+              <li onClick="selectDay(this)">Saturday</li>
+              <li onClick="selectDay(this)">Sunday</li>
+            </ul>
+          </div>
+          
+        </div>
+        <div class="hourly-forecast">
+          
+      </div>
+    </div>
+  </main>
+  
+  <script src="script.js"></script>
+</body>
+</html>
